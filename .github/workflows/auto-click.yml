@@ -1,0 +1,29 @@
+name: Auto Mark Asim as Read
+
+on:
+  schedule:
+    # 5:30 PM IST എന്നാൽ 12:00 PM UTC ആണ് (IST = UTC + 5:30)
+    - cron: '0 12 * * *'
+  workflow_dispatch: # നമുക്ക് ആവശ്യമുള്ളപ്പോൾ മാനുവലായി ടെസ്റ്റ് ചെയ്യാൻ വേണ്ടി
+
+jobs:
+  mark-read:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium --with-deps
+
+      - name: Run auto-click script
+        run: node click.js
