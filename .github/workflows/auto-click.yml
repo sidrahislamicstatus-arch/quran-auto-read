@@ -1,10 +1,9 @@
 name: Auto Mark Asim as Read
 
 on:
-  schedule:
-    # 5:30 PM IST എന്നാൽ 12:00 PM UTC ആണ് (IST = UTC + 5:30)
-    - cron: '0 12 * * *'
-  workflow_dispatch: # നമുക്ക് ആവശ്യമുള്ളപ്പോൾ മാനുവലായി ടെസ്റ്റ് ചെയ്യാൻ വേണ്ടി
+    schedule:
+    # 4:45 PM IST (11:15 AM UTC) - തിരക്ക് കാരണം വൈകിയാലും 5:30-ന് മുൻപ് നടക്കാൻ
+    - cron: '15 11 * * *'
 
 jobs:
   mark-read:
