@@ -16,23 +16,24 @@ const { chromium } = require('playwright');
     await asimText.waitFor({ state: 'visible', timeout: 30000 });
     await page.waitForTimeout(2000);
 
-    // Asim-ന്റെ തൊട്ടടുത്തുള്ള Mark as Read ബട്ടൺ XPath വഴി കൃത്യമായി കണ്ടെത്തുന്നു
-    const markButton = page.locator('xpath=//*[normalize-space(text())="Asim"]/ancestor::*[.//button][1]//button[contains(., "Mark as Read")]').first();
+    // Asim-ന്റെ കാർഡിലുള്ള Mark as Read ബട്ടൺ കണ്ടെത്തുന്നു
+    const markButton = page.locator(
+      'xpath=//*[normalize-space(text())="Asim"]/ancestor::*[.//button][1]//button[@data-action="mark"]'
+    ).first();
+
+    // Asim-ന്റെ കാർഡിൽ Undo ബട്ടൺ ഉണ്ടോ (ഇതിനകം Read ആണോ) എന്ന് പരിശോധിക്കുന്നു
+    const undoButton = page.locator(
+      'xpath=//*[normalize-space(text())="Asim"]/ancestor::*[.//button][1]//button[@data-action="undo"]'
+    ).first();
 
     if (await markButton.isVisible()) {
       await markButton.click();
       console.log('Successfully clicked Mark as Read for Asim!');
       await page.waitForTimeout(5000);
+    } else if (await undoButton.isVisible()) {
+      console.log('Asim is already marked as read today.');
     } else {
-      // ബാക്കപ്പ് രീതി: Asim-ന് നേരെയുള്ള ബട്ടൺ കണ്ടെത്താനുള്ള മറ്റൊരു വഴി
-      const rowButton = page.locator('div', { hasText: 'Asim' }).filter({ hasText: 'Mark as Read' }).last().locator('button');
-      if (await rowButton.isVisible()) {
-        await rowButton.click();
-        console.log('Successfully clicked via backup locator!');
-        await page.waitForTimeout(5000);
-      } else {
-        console.log('Button still not found or already completed.');
-      }
+      console.log('Neither Mark as Read nor Undo button found for Asim.');
     }
   } catch (error) {
     console.error('Error occurred:', error);
